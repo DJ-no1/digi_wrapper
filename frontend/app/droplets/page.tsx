@@ -55,7 +55,9 @@ export default function DropletsPage() {
       setError(null);
       const token = window.localStorage.getItem(ACCESS_TOKEN_KEY);
       if (!token) {
-        throw new Error("Please sign in on the dashboard before creating a droplet.");
+        throw new Error(
+          "Please sign in on the dashboard before creating a droplet.",
+        );
       }
 
       const response = await fetch(`${API_BASE_URL}/api/vps`, {
@@ -121,9 +123,9 @@ export default function DropletsPage() {
               Connect from your own computer (no server code)
             </CardTitle>
             <CardDescription>
-              You only need the droplet <strong>public IP</strong> from this app.
-              The <strong>droplet id</strong> (shown with a session below) is just
-              a reference if you contact support — you do{" "}
+              You only need the droplet <strong>public IP</strong> from this
+              app. The <strong>droplet id</strong> (shown with a session below)
+              is just a reference if you contact support — you do{" "}
               <strong>not</strong> need a cloud provider account. Use your
               system terminal to SSH in and run inference, training, or scripts
               on the machine.
@@ -142,11 +144,16 @@ export default function DropletsPage() {
                   ssh root@&lt;public-ip&gt;
                 </pre>
                 The first time, confirm the host key fingerprint (type{" "}
-                <code className="rounded bg-muted px-1 font-mono text-xs">yes</code>).
+                <code className="rounded bg-muted px-1 font-mono text-xs">
+                  yes
+                </code>
+                ).
               </li>
               <li>
                 If your key is <strong>not</strong> the default (
-                <code className="rounded bg-muted px-1 text-xs">~/.ssh/id_ed25519</code>{" "}
+                <code className="rounded bg-muted px-1 text-xs">
+                  ~/.ssh/id_ed25519
+                </code>{" "}
                 or <code className="rounded bg-muted px-1 text-xs">id_rsa</code>
                 ), specify the private key:
                 <pre className="mt-2 overflow-x-auto rounded-lg border border-border bg-muted/50 p-3 font-mono text-xs text-foreground sm:text-sm">
@@ -159,27 +166,28 @@ export default function DropletsPage() {
                 <strong>Authentication:</strong> each droplet is set up with a
                 specific SSH key (chosen when the product is run). You must use
                 the <strong>private key</strong> that matches a{" "}
-                <strong>public</strong> key on that server — usually a key
-                Digi Wrapper was configured to use, or a key the operator gave
-                you. If you see
+                <strong>public</strong> key on that server — usually a key Digi
+                Wrapper was configured to use, or a key the operator gave you.
+                If you see
                 <code className="mx-1 rounded bg-muted px-1 text-xs">
                   Permission denied (publickey)
                 </code>
                 , you are not using the right private key, or you need the
                 operator to add your public key to new droplets. You do{" "}
-                <strong>not</strong> get access through the cloud provider; contact
-                support for help.
+                <strong>not</strong> get access through the cloud provider;
+                contact support for help.
               </li>
               <li>
-                <strong>Run work on the droplet</strong> after you have a
-                shell: install dependencies (e.g.{" "}
+                <strong>Run work on the droplet</strong> after you have a shell:
+                install dependencies (e.g.{" "}
                 <code className="rounded bg-muted px-1 text-xs">apt</code>,{" "}
-                <code className="rounded bg-muted px-1 text-xs">pip</code>
-                , containers), copy files with <code className="rounded bg-muted px-1 text-xs">scp</code>{" "}
-                or <code className="rounded bg-muted px-1 text-xs">rsync</code>
-                , then start your training or inference command. The droplet
-                has no direct connection to the web app’s backend code; it is
-                just a remote Linux host at that IP.
+                <code className="rounded bg-muted px-1 text-xs">pip</code>,
+                containers), copy files with{" "}
+                <code className="rounded bg-muted px-1 text-xs">scp</code> or{" "}
+                <code className="rounded bg-muted px-1 text-xs">rsync</code>,
+                then start your training or inference command. The droplet has
+                no direct connection to the web app’s backend code; it is just a
+                remote Linux host at that IP.
               </li>
             </ol>
           </CardContent>
@@ -187,20 +195,22 @@ export default function DropletsPage() {
 
         <Card className="border-border/80 bg-muted/20">
           <CardHeader>
-            <CardTitle className="text-base">In-browser terminal: SSH on the API server</CardTitle>
+            <CardTitle className="text-base">
+              In-browser terminal: SSH on the API server
+            </CardTitle>
             <CardDescription>
               If the terminal shows &quot;Terminal is not configured. Set
               DO_SSH_PRIVATE_KEY or DO_SSH_PRIVATE_KEY_PATH&quot;, the machine
               running the Digi Wrapper API does not have a droplet private key
-              loaded. The browser connects to your API, and the API opens SSH
-              to the droplet.
+              loaded. The browser connects to your API, and the API opens SSH to
+              the droplet.
             </CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col gap-4 text-sm text-foreground">
             <ol className="list-decimal space-y-2 pl-5">
               <li>
-                In DigitalOcean, use an SSH key whose{" "}
-                <strong>public</strong> half is on the account, and set{" "}
+                In DigitalOcean, use an SSH key whose <strong>public</strong>{" "}
+                half is on the account, and set{" "}
                 <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">
                   DO_SSH_KEYS
                 </code>{" "}
@@ -212,19 +222,21 @@ export default function DropletsPage() {
               </li>
               <li>
                 On the <strong>same</strong> host that runs the API, configure
-                the matching <strong>private</strong> key so the process can
-                SSH as <code className="rounded bg-muted px-1 font-mono text-xs">root</code> (or
-                your{" "}
-                <code className="rounded bg-muted px-1 font-mono text-xs">DO_SSH_USER</code>
+                the matching <strong>private</strong> key so the process can SSH
+                as{" "}
+                <code className="rounded bg-muted px-1 font-mono text-xs">
+                  root
+                </code>{" "}
+                (or your{" "}
+                <code className="rounded bg-muted px-1 font-mono text-xs">
+                  DO_SSH_USER
+                </code>
                 ). Use <strong>one</strong> of:
                 <ul className="mt-2 list-disc space-y-1.5 pl-5 text-muted-foreground">
                   <li>
-                    <code className="text-foreground">
-                      DO_SSH_PRIVATE_KEY
-                    </code>{" "}
+                    <code className="text-foreground">DO_SSH_PRIVATE_KEY</code>{" "}
                     — full PEM as a string (newlines in a single line can be
-                    written as{" "}
-                    <code className="text-foreground">\n</code>).
+                    written as <code className="text-foreground">\n</code>).
                   </li>
                   <li>
                     <code className="text-foreground">
@@ -238,9 +250,10 @@ export default function DropletsPage() {
                     If neither is set, the API will try, in order,{" "}
                     <code className="text-foreground">~/.ssh/id_ed25519</code>,{" "}
                     <code className="text-foreground">id_rsa</code>, and{" "}
-                    <code className="text-foreground">id_ecdsa</code> (same
-                    key pair you use in <code className="text-foreground">DO_SSH_KEYS</code>
-                    ) — often no extra env is needed.
+                    <code className="text-foreground">id_ecdsa</code> (same key
+                    pair you use in{" "}
+                    <code className="text-foreground">DO_SSH_KEYS</code>) —
+                    often no extra env is needed.
                   </li>
                 </ul>
               </li>
@@ -321,7 +334,9 @@ export default function DropletsPage() {
 
             <Card>
               <CardHeader>
-                <CardTitle className="text-base">Quick SSH from this session</CardTitle>
+                <CardTitle className="text-base">
+                  Quick SSH from this session
+                </CardTitle>
                 <CardDescription>
                   Copy the command below, then use{" "}
                   <a
@@ -330,8 +345,9 @@ export default function DropletsPage() {
                   >
                     Connect from your own computer
                   </a>{" "}
-                  for install tips, the <code className="font-mono text-xs">-i</code> key
-                  option, and what to do if access is denied.
+                  for install tips, the{" "}
+                  <code className="font-mono text-xs">-i</code> key option, and
+                  what to do if access is denied.
                 </CardDescription>
               </CardHeader>
               <CardContent className="flex flex-col gap-3">
@@ -353,7 +369,9 @@ export default function DropletsPage() {
             <SessionsList
               onSessionSelect={setSelectedSession}
               onSessionDeleted={(id) => {
-                setSelectedSession((current) => (current?.id === id ? null : current));
+                setSelectedSession((current) =>
+                  current?.id === id ? null : current,
+                );
               }}
               apiBaseUrl={API_BASE_URL}
             />

@@ -21,7 +21,13 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { AlertCircle, Loader2, ServerOff, Terminal, Trash2 } from "lucide-react";
+import {
+  AlertCircle,
+  Loader2,
+  ServerOff,
+  Terminal,
+  Trash2,
+} from "lucide-react";
 
 interface Session {
   id: number;
@@ -278,13 +284,17 @@ export function SessionsList({
               </div>
             </div>
             {session.error_message && (
-              <p className="pt-1 text-sm text-destructive">{session.error_message}</p>
+              <p className="pt-1 text-sm text-destructive">
+                {session.error_message}
+              </p>
             )}
           </CardHeader>
           <CardContent className="pt-0">
             <div className="grid grid-cols-2 gap-3 text-sm md:grid-cols-4">
               <div className="rounded-lg border border-border/80 bg-muted/30 px-2.5 py-2">
-                <p className="text-xs font-medium text-muted-foreground">Droplet id</p>
+                <p className="text-xs font-medium text-muted-foreground">
+                  Droplet id
+                </p>
                 <p className="truncate font-mono text-xs text-foreground">
                   {session.droplet_id || "—"}
                 </p>
@@ -296,22 +306,36 @@ export function SessionsList({
                 </p>
               </div>
               <div className="rounded-lg border border-border/80 bg-muted/30 px-2.5 py-2">
-                <p className="text-xs font-medium text-muted-foreground">Image</p>
-                <p className="truncate text-xs text-foreground">{session.image}</p>
+                <p className="text-xs font-medium text-muted-foreground">
+                  Image
+                </p>
+                <p className="truncate text-xs text-foreground">
+                  {session.image}
+                </p>
               </div>
               <div className="rounded-lg border border-border/80 bg-muted/30 px-2.5 py-2">
-                <p className="text-xs font-medium text-muted-foreground">Time left</p>
+                <p className="text-xs font-medium text-muted-foreground">
+                  Time left
+                </p>
                 <p className="text-xs font-medium text-foreground">
                   {getTimeRemaining(session.expires_at)}
                 </p>
               </div>
               <div className="col-span-2 md:col-span-2">
-                <p className="text-xs font-medium text-muted-foreground">Created</p>
-                <p className="text-xs text-foreground">{formatDate(session.created_at)}</p>
+                <p className="text-xs font-medium text-muted-foreground">
+                  Created
+                </p>
+                <p className="text-xs text-foreground">
+                  {formatDate(session.created_at)}
+                </p>
               </div>
               <div className="col-span-2 md:col-span-2">
-                <p className="text-xs font-medium text-muted-foreground">Expires</p>
-                <p className="text-xs text-foreground">{formatDate(session.expires_at)}</p>
+                <p className="text-xs font-medium text-muted-foreground">
+                  Expires
+                </p>
+                <p className="text-xs text-foreground">
+                  {formatDate(session.expires_at)}
+                </p>
               </div>
             </div>
           </CardContent>
@@ -355,12 +379,14 @@ export function SessionsList({
       >
         <AlertDialogContent size="default" className="sm:max-w-md">
           <AlertDialogHeader>
-            <AlertDialogTitle>Destroy this droplet permanently?</AlertDialogTitle>
+            <AlertDialogTitle>
+              Destroy this droplet permanently?
+            </AlertDialogTitle>
             <AlertDialogDescription className="text-left sm:text-left">
               <span className="text-foreground/90">
                 The cloud instance is removed, and this session (including
-                history stored in our app) is deleted from the database. You
-                can create a new droplet after this.
+                history stored in our app) is deleted from the database. You can
+                create a new droplet after this.
               </span>
             </AlertDialogDescription>
           </AlertDialogHeader>
