@@ -1,0 +1,116 @@
+{
+  "nextUserId": 1,
+  "nextSessionId": 3,
+  "nextAuditId": 9,
+  "users": [],
+  "vps_sessions": [
+    {
+      "id": 1,
+      "user_id": "demo-user-1",
+      "status": "destroyed",
+      "droplet_id": "mock-e404606c",
+      "droplet_ip": "203.0.113.10",
+      "region": "nyc1",
+      "size": "s-1vcpu-1gb",
+      "image": "ubuntu-24-04-x64",
+      "created_at": "2026-04-25T18:53:19.153Z",
+      "expires_at": "2026-04-25T19:53:19.152Z",
+      "destroyed_at": "2026-04-25T18:54:39.374Z",
+      "error_message": null
+    },
+    {
+      "id": 2,
+      "user_id": "demo-user-1",
+      "status": "destroyed",
+      "droplet_id": "mock-df61f9bb",
+      "droplet_ip": "203.0.113.10",
+      "region": "nyc1",
+      "size": "s-1vcpu-1gb",
+      "image": "ubuntu-24-04-x64",
+      "created_at": "2026-04-25T18:55:07.074Z",
+      "expires_at": "2026-04-25T19:55:07.073Z",
+      "destroyed_at": "2026-04-25T18:55:13.774Z",
+      "error_message": null
+    }
+  ],
+  "audit_events": [
+    {
+      "id": 1,
+      "session_id": 1,
+      "user_id": "demo-user-1",
+      "event_type": "session.requested",
+      "metadata": {
+        "expiresAt": "2026-04-25T19:53:19.152Z"
+      },
+      "created_at": "2026-04-25T18:53:19.154Z"
+    },
+    {
+      "id": 2,
+      "session_id": 1,
+      "user_id": "demo-user-1",
+      "event_type": "droplet.provisioning",
+      "metadata": null,
+      "created_at": "2026-04-25T18:53:19.155Z"
+    },
+    {
+      "id": 3,
+      "session_id": 1,
+      "user_id": "demo-user-1",
+      "event_type": "droplet.ready",
+      "metadata": {
+        "dropletId": "mock-e404606c",
+        "dropletIp": "203.0.113.10"
+      },
+      "created_at": "2026-04-25T18:53:19.157Z"
+    },
+    {
+      "id": 4,
+      "session_id": 1,
+      "user_id": "demo-user-1",
+      "event_type": "droplet.destroyed",
+      "metadata": {
+        "initiatedBy": "user"
+      },
+      "created_at": "2026-04-25T18:54:39.375Z"
+    },
+    {
+      "id": 5,
+      "session_id": 2,
+      "user_id": "demo-user-1",
+      "event_type": "session.requested",
+      "metadata": {
+        "expiresAt": "2026-04-25T19:55:07.073Z"
+      },
+      "created_at": "2026-04-25T18:55:07.075Z"
+    },
+    {
+      "id": 6,
+      "session_id": 2,
+      "user_id": "demo-user-1",
+      "event_type": "droplet.provisioning",
+      "metadata": null,
+      "created_at": "2026-04-25T18:55:07.077Z"
+    },
+    {
+      "id": 7,
+      "session_id": 2,
+      "user_id": "demo-user-1",
+      "event_type": "droplet.ready",
+      "metadata": {
+        "dropletId": "mock-df61f9bb",
+        "dropletIp": "203.0.113.10"
+      },
+      "created_at": "2026-04-25T18:55:07.079Z"
+    },
+    {
+      "id": 8,
+      "session_id": 2,
+      "user_id": "demo-user-1",
+      "event_type": "droplet.destroyed",
+      "metadata": {
+        "initiatedBy": "user"
+      },
+      "created_at": "2026-04-25T18:55:13.776Z"
+    }
+  ]
+}

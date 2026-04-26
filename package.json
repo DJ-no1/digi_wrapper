@@ -1,0 +1,11 @@
+{
+    "name": "digi_wrapper",
+    "private": true,
+    "version": "0.1.0",
+    "scripts": {
+        "dev": "pnpm -r --parallel dev",
+        "dev:backend": "pnpm --filter backend dev",
+        "dev:frontend": "pnpm --filter frontend dev",
+        "build": "pnpm -r build"
+    }
+}
